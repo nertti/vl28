@@ -81,3 +81,12 @@
 .news-content > .default__link {
     width: fit-content;
 }
+
+.news-content a[href]:not(.default__link) {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+.news-content a[href]:not(.default__link):is(:hover, :focus-visible) {
+    text-decoration-thickness: .13em;
+}
