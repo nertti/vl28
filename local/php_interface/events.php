@@ -20,3 +20,5 @@ use Bitrix\Main\EventManager;
 
 $eventManager->addEventHandler('iblock', 'OnAfterIBlockElementAdd', 'sendNewsToSubscribers');
 $eventManager->addEventHandler('iblock', 'OnAfterIBlockElementUpdate', 'sendNewsToSubscribers');
+
+AddEventHandler('main', 'OnAdminTabControlBegin', 'addNewsPreviewButton');

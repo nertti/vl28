@@ -8,6 +8,7 @@ if(file_exists($_SERVER['DOCUMENT_ROOT']. "/local/php_interface/handlers/OrderHa
 // Подключаем класс добавления новости
 if(file_exists($_SERVER['DOCUMENT_ROOT']. "/local/php_interface/handlers/NewsHandler.php"))
     require_once($_SERVER['DOCUMENT_ROOT'] . "/local/php_interface/handlers/NewsHandler.php");
+require_once __DIR__ . '/handlers/NewsPreview.php';
 // ПОДКЛЮЧАЕМ СОБЫТИЯ
 if(file_exists($_SERVER['DOCUMENT_ROOT']. "/local/php_interface/events.php"))
     require_once($_SERVER['DOCUMENT_ROOT'] . "/local/php_interface/events.php");
