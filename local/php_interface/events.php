@@ -16,9 +16,10 @@ $eventManager->addEventHandler("iblock", "OnAfterIBlockElementUpdate", "OnLoyalt
 AddEventHandler("main", "OnAfterUserAuthorize", Array("RememberAuth", "OnAfterUserAuthorize"));
 AddEventHandler("main", "OnUserLogout", Array("OutUser", "OnAfterUserExit"));
 
-use Bitrix\Main\EventManager;
-
-$eventManager->addEventHandler('iblock', 'OnAfterIBlockElementAdd', 'sendNewsToSubscribers');
-$eventManager->addEventHandler('iblock', 'OnAfterIBlockElementUpdate', 'sendNewsToSubscribers');
+AddEventHandler('iblock', 'OnBeforeIBlockElementAdd', [NewsPublication::class, 'beforeAdd']);
+AddEventHandler('iblock', 'OnBeforeIBlockElementUpdate', [NewsPublication::class, 'beforeUpdate']);
+AddEventHandler('iblock', 'OnAfterIBlockElementAdd', [NewsPublication::class, 'afterAdd']);
+AddEventHandler('iblock', 'OnAfterIBlockElementUpdate', [NewsPublication::class, 'afterUpdate']);
+AddEventHandler('iblock', 'OnAfterIBlockElementDelete', [NewsPublication::class, 'afterDelete']);
 
 AddEventHandler('main', 'OnAdminTabControlBegin', 'addNewsPreviewButton');
